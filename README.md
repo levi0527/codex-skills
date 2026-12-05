@@ -15,14 +15,24 @@
 
 ## 在新电脑安装
 
-仅需科研工作流时，在装有 Git 和 Python 3 的终端运行以下命令。稀疏检出只下载六个互相引用的技能及仓库根文件，可以跳过大型 PPT 模板。
+### 科研包快速安装
+
+在已安装 Git 和 Python 3 的 Linux、macOS 或 WSL 终端中，进入一个尚无 `codex-skills` 子目录的位置，复制执行整段命令。它会安装六个科研技能，并跳过大型 PPT 模板。
 
 ```sh
-git clone --filter=blob:none --sparse https://github.com/levi0527/codex-skills.git
-cd codex-skills
-git sparse-checkout set research-cycle review-experiment research-decision-closeout experiment-storage research-report reflect-skills
+git clone --filter=blob:none --sparse https://github.com/levi0527/codex-skills.git &&
+cd codex-skills &&
+git sparse-checkout set research-cycle review-experiment research-decision-closeout experiment-storage research-report reflect-skills &&
 python3 install.py research
 ```
+
+看到 `Installed 6 skills in ...` 即表示安装成功，末尾是实际安装路径。默认路径为 `~/.codex/skills`。重新打开 Codex，在项目中新建会话，然后输入：
+
+```text
+用 $review-experiment 帮我检查当前项目实验方案的对照组、评测分母和停止条件。
+```
+
+### 完整版安装
 
 同时需要 PPT 和 Vercel 时，在装有 Git LFS 的电脑上使用完整检出。
 
@@ -36,7 +46,9 @@ python3 install.py all
 
 Windows 可将 `python3` 换为 `py -3`。默认目标是用户目录的 `.codex/skills`，设置了 `CODEX_HOME` 时使用其下的 `skills`。已有同名目录时安装程序会列出冲突并退出。更新时先运行 `git pull --ff-only`，将新版安装到空目录（如 `python3 install.py research --dest ../skills-preview`），再与现有版本比较并合并本机定制。需要多机使用同一版本时，安装前用 `git checkout <commit>` 选定同一提交。
 
-安装后重新打开 Codex 会话。例如，输入「用 $review-experiment 检查这次评测的对照组和分母」，或「用 $experiment-storage 盘点本轮产物」。需要跨项目每轮触发存储检查时，可在用户级 AGENTS.md 中加入下列约定。
+### 跨项目存储检查
+
+在 Codex 中输入「用 `$experiment-storage` 盘点本轮产物」即可调用。需要每轮触发时，可在用户级 `AGENTS.md` 中加入下列约定。
 
 > 每轮训练、评测、采集或批量分析结束时（含失败、中断与放弃），应用 experiment-storage，在原实验记录写入 storage_review。大数据实验启动前记录保存频率、容量预留、保留用途与复查条件。依赖未知的产物记为待查，清理遵循已有授权。普通单元测试做轻量检查。
 
