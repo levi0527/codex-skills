@@ -7,9 +7,15 @@ description: Challenge and correct robotics/RL experiment designs, and review lo
 
 Review evidence without changing application code unless the user requests a fix. Use the project's current acceptance criteria; inspect installed files under `references/` for an applicable local project profile and read it when present.
 
+Apply [research decision closeout](../research-decision-closeout/SKILL.md) to keep the question, evidence scope and resulting decision aligned, and include its brief footer once in the final reply. Distinguish a valid negative result from insufficient evidence and an invalid run. A scoped decision to stop a recipe does not require a unique root cause; an inconclusive result does not automatically authorize more diagnostics or training.
+
+When reviewing a protocol or autonomy rule, check for contradictory permissions and inference: missing facts versus missing human choices; single-factor attribution versus legitimate factorial/system comparisons; permitted tuning versus a frozen confirmatory comparison; and general time/retry ceilings versus the protocol's registered stops. Use the shared six-item protocol and one-page summary rather than creating another checklist. Budget exhaustion, incomplete evaluation and ordinary learning failure must not be collapsed into "hypothesis false."
+
 For optimization, conditioning, dataset independence or demonstration-prior claims, read [the causal and data audit](references/causal-review.md). For racket-return milestones and selecting the next feasibility/learning experiment, read [the progression guide](references/racket-progression.md). Record the review against the same [experiment protocol and evidence ledger](../research-cycle/references/experiment-record.md) used for planning, rather than creating a competing status ledger.
 
 For assumptions, competing explanations, or a proposed training direction, use [design challenge](references/design-challenge.md). When correction and execution are already authorized, carry the reviewed plan into the bounded experiment; do not stop at listing objections. For an evidenced defect in the skills themselves, use `reflect-skills` when maintenance is authorized.
+
+Before judging an early-stage negative result, apply [early-stage training](../research-cycle/references/early-stage-training.md): audit actual reward contributions and fresh exposure, distinguish a frozen-head pilot from full-policy learning, and classify simulator episode-local failure separately from global validity. Do not demand micro-ablation before an authorized coherent redesign or use report completion as a reason to idle healthy training.
 
 Check:
 
@@ -29,3 +35,5 @@ For simulator lifecycle fixes, require relevant regression evidence and a bounde
 Use the project's existing status vocabulary. Separate implementation status from experiment validity and capability pass/fail. Report actionable findings with evidence location and impact, then a proportionate next step; do not launch additional runs as part of a read-only review.
 
 Review correctness, hard protection, ordinary learning outcomes, scientific promotion and authorization separately. Distinguish measured physical penetration from FK-only geometric overlap. Retain severe-event protections while allowing valid, authorized learning below final product criteria. State whether a suspected defect is verified, contradicted or untested; do not publish a risk as a confirmed defect. Scope retained historical numbers and version-specific defects to a clearly labeled case, never a default rule.
+
+For sustained-training reviews, inspect both the stated plan and the actual loop/exit branches. Report separately a training-block checkpoint result, learning sufficiency/convergence, and the scheduler's ability to resume. Read loss/KL/exploration and complete task trends before attributing a negative checkpoint to a failed recipe; neither a wall-clock block ending nor the word `final` is such evidence. Verify incomplete evaluation is not accidentally treated as a shared-system fault. Check the latest user stop before proposing or executing continuation.

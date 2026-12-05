@@ -4,6 +4,8 @@ Use for continuing a learned robot skill, changing curriculum/rewards, or diagno
 
 Inspect the active trainer/optimizer first. The PPO, critic, return and bootstrap sections below are conditional on those mechanisms actually being used; an environment step reward is not necessarily the optimized loss. Use [the shared experiment record](experiment-record.md) for the protocol and closeout and [the causal audit](../../review-experiment/references/causal-review.md) when tracing objective, gradient, conditioning or data provenance. Separate update occurrence, effective functional learning and evidence of sufficient optimization.
 
+Read [early-stage training](early-stage-training.md) for substantial redesign, effective reward weights, sufficient fresh experience and simulation-local reset. The local-attribution advice below is not a ban on a coherent system redesign before convergence.
+
 ## Recover the actual learning problem
 
 Define task success with physical quantities and phase-specific quality. Keep runtime validity, relative skill retention, absolute task acceptance, and deployment acceptance separate. A natural episode end is not necessarily a valid throw or a correct recovery pose.
@@ -61,7 +63,7 @@ physical time sampled/environment = updates × rollout steps × control_dt
 
 Many environments do not ensure phase coverage. Inspect measured phase visits in each rollout, including after early failures change resets. Physical phase staggering can preserve contact history; arbitrary mid-trajectory resets can create false skill evidence. Label discarded warmup prefixes separately from the trajectories retained for training. Synchronization is a hypothesis to test, not a universal explanation for failure.
 
-Preserve task-level absolute acceptance while providing learnable intermediate training objectives. Avoid simultaneously changing reference, motors, DR, architecture, and reward to repair one symptom. If historical configurations already show a useful effect, use them as evidence rather than re-discovering it or reverting all subsequent repairs.
+Preserve task-level absolute acceptance while providing learnable intermediate training objectives. For a local causal claim, avoid simultaneously changing reference, motors, DR, architecture, and reward. For an authorized early-stage system redesign, a documented bundle is valid; attribute its result to the bundle until ablations distinguish components. If historical configurations already show a useful effect, use them as evidence rather than re-discovering it or reverting all subsequent repairs.
 
 ## Stop optimization without losing the answer
 

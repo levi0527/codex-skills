@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deploy with Vercel"
+  short_description: "Deploy the selected website using verified Vercel access"
+policy:
+  allow_implicit_invocation: false

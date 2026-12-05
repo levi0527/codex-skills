@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "description": "Schema template; task_adapter.py must be implemented and validated before use",
+  "wall_budget_s": 5400,
+  "sources": [
+    "task_adapter.py",
+    "task_config.json"
+  ],
+  "stages": [
+    {
+      "id": "geometry",
+      "kind": "test",
+      "argv": [
+        "python3",
+        "{source}/task_adapter.py",
+        "--stage",
+        "geometry",
+        "--output",
+        "{output}",
+        "--max-updates",
+        "{max_updates}"
+      ],
+      "timeout_s": 300,
+      "max_updates": 0,
+      "report": "result.json",
+      "depends_on": [],
+      "checks": [
+        {
+          "key": "geometry.valid",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "capacity",
+      "kind": "test",
+      "argv": [
+        "python3",
+        "{source}/task_adapter.py",
+        "--stage",
+        "capacity",
+        "--output",
+        "{output}",
+        "--max-updates",
+        "{max_updates}"
+      ],
+      "timeout_s": 600,
+      "max_updates": 0,
+      "report": "result.json",
+      "depends_on": [
+        "geometry"
+      ],
+      "checks": [
+        {
+          "key": "capacity.passed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "kind": "train",
+      "argv": [
+        "python3",
+        "{source}/task_adapter.py",
+        "--stage",
+        "train",
+        "--output",
+        "{output}",
+        "--max-updates",
+        "{max_updates}"
+      ],
+      "timeout_s": 3600,
+      "max_updates": 64,
+      "report": "result.json",
+      "depends_on": [
+        "capacity"
+      ],
+      "checks": [
+        {
+          "key": "training.finite",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "evaluate",
+      "kind": "evaluate",
+      "argv": [
+        "python3",
+        "{source}/task_adapter.py",
+        "--stage",
+        "evaluate",
+        "--output",
+        "{output}",
+        "--max-updates",
+        "{max_updates}"
+      ],
+      "timeout_s": 900,
+      "max_updates": 0,
+      "report": "result.json",
+      "depends_on": [
+        "train"
+      ],
+      "checks": [
+        {
+          "key": "metrics.full_course",
+          "op": "ge",
+          "value": 64
+        },
+        {
+          "key": "metrics.ball_failures",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "key": "metrics.recovery_pass",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

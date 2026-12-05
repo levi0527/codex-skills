@@ -1,6 +1,6 @@
 ---
 name: tech-solution-ppt
-description: Create leadership-facing technical solution PPTs using the saved HKUST(GZ) template and a problem-to-solution narrative.
+description: Create technical solution or leadership-report PPT decks in the saved HKUST(GZ) style when that template or the G1 softball deck style is requested. Use the problem-to-solution narrative without importing old technical assumptions.
 metadata:
   short-description: 技术解决方案汇报PPT模板与方法论
 ---
@@ -39,3 +39,9 @@ For leadership-facing technical plans:
 - End with decision points only when leadership action is needed.
 
 When useful, generate or reuse visual concept images, but keep important explanations as editable PPT text layered on top or beside the image.
+
+## Current project facts and template integrity
+
+Derive milestones, acceptance criteria and design decisions from the active project. Dates, camera choices and recovery strategies in the sample deck are illustrative.
+
+Check that the template is a real PPTX ZIP, not a Git LFS pointer, before importing it. When the template is unavailable, say so and use a user-approved alternative rather than claiming to have used it. Prefer the installed presentations skill for implementation and visual QA; discover it in the current session rather than assuming a fixed installation path.

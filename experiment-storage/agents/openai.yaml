@@ -1,0 +1,4 @@
+interface:
+  display_name: "实验存储收尾"
+  short_description: "跨项目实验产物盘点、依赖审查、去重与可追溯清理，避免历史数据无界积累"
+  default_prompt: "使用 $experiment-storage 检查本轮实验产物与存储增量，依据当前依赖决定保留、去重或清理，并记录验证结果。"

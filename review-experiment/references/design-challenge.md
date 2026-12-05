@@ -12,6 +12,12 @@ Check whether the intervention changes the claimed mechanism: a drift monitor is
 
 List only the competing explanations that change the next decision. For each, name existing supporting/contradicting evidence and the smallest feasible discriminator. Audit missing controls, bundled changes, changed initial states, seed/noise provenance, unequal exposure, survivor selection, and criteria chosen after seeing outcomes. Reuse established checks when their assumptions still hold.
 
+Do not equate "one main scientific question" with "exactly one changing variable in every experiment." A preregistered factorial design can distinguish main effects and interactions; a system comparison can evaluate a bundle while leaving component attribution open. Conversely, adding an unplanned learning-rate change to one arm can invalidate a claimed pure reward comparison even when that change is permitted operationally. Request only genuinely unresolved scientific or authorization choices, not facts already available in the contract or evidence.
+
+## Check whether conservatism is the design defect
+
+If the core skill has not been learned, challenge tiny residual-only changes, insufficient fresh samples, premature fixed-update verdicts, overly short reaction windows, lost task reward and process-wide stops for isolated simulated episodes. Use [early-stage training](../../research-cycle/references/early-stage-training.md). A substantial reward/representation/network/curriculum bundle can be the right experiment; preserve a baseline and scope causal claims rather than insisting on endless one-parameter tests.
+
 ## Turn criticism into a corrected experiment
 
 Distinguish implementation validity, physical capability, style/task quality, and deployment acceptance. Evaluate metrics in physical units and at the relevant phase/event. Check whether the tested distribution matches the claim: own-policy noise, fixed stress noise, narrow placement grids and broad DR are different scopes. Avoid correcting the objective away from the user's task merely to pass a convenient proxy.
