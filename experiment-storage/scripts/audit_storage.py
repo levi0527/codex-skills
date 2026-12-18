@@ -6,10 +6,18 @@ def signature(s):
     return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
 
 def audit(root, min_bytes=1024**2, duplicates=False, max_hash_bytes=None, exclude=()):
+    requested_root = pathlib.Path(os.path.abspath(root))
     root = pathlib.Path(root).resolve(strict=True)
     if not root.is_dir(): raise ValueError('root must be a directory')
     device = root.stat().st_dev
-    excluded = {str(pathlib.Path(p).resolve()) for p in exclude}
+    # Only the explicitly selected root may be an alias. Excluding a symlink
+    # below that root must not silently exclude evidence at its destination.
+    excluded = set()
+    for item in exclude:
+        path = pathlib.Path(os.path.abspath(item))
+        if path.is_relative_to(requested_root):
+            path = root / path.relative_to(requested_root)
+        excluded.add(str(path))
     seen = set(); records = {}; by_size = collections.defaultdict(list)
     allocated = 0; apparent = 0; path_allocated = 0; directory_allocated = 0
     files = 0; links = 0; mounted = []; errors = []; changed = []
