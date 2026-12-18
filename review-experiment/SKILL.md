@@ -1,13 +1,13 @@
 ---
 name: review-experiment
-description: Challenge and correct robotics/RL experiment designs, and review logs, checkpoints and reports for validity, causal attribution and capability evidence. Use when questioning a training direction, auditing results, or choosing a discriminating next experiment.
+description: Challenge and correct robotics/RL experiment designs, and review logs, checkpoints and reports for validity, causal attribution and capability evidence. Use for run-card (RUNCARD) preflight, revision review, questioning a training direction, auditing results, or choosing a discriminating next experiment.
 ---
 
 # Review experiment
 
-Review evidence without changing application code unless the user requests a fix. Use the project's current acceptance criteria; inspect installed files under `references/` for an applicable local project profile and read it when present.
+Review within the assigned role. Start with the user-designated evidence, current project instructions, and the applicable protocol, card and revisions. A profile in `references/` is supplementary and applies only to its named project and version. Do not edit the reviewed files during read-only review.
 
-Apply [research decision closeout](../research-decision-closeout/SKILL.md) to keep the question, evidence scope and resulting decision aligned, and include its brief footer once in the final reply. Distinguish a valid negative result from insufficient evidence and an invalid run. A scoped decision to stop a recipe does not require a unique root cause; an inconclusive result does not automatically authorize more diagnostics or training.
+Apply [research decision closeout](../research-decision-closeout/SKILL.md) to keep the question, evidence scope and resulting decision aligned, following its scope and output exceptions. Distinguish a valid negative result from insufficient evidence and an invalid run. A scoped decision to stop a recipe does not require a unique root cause; an inconclusive result does not automatically authorize more diagnostics or training.
 
 When reviewing a protocol or autonomy rule, check for contradictory permissions and inference: missing facts versus missing human choices; single-factor attribution versus legitimate factorial/system comparisons; permitted tuning versus a frozen confirmatory comparison; and general time/retry ceilings versus the protocol's registered stops. Use the shared six-item protocol and one-page summary rather than creating another checklist. Budget exhaustion, incomplete evaluation and ordinary learning failure must not be collapsed into "hypothesis false."
 
@@ -34,7 +34,9 @@ For simulator lifecycle fixes, require relevant regression evidence and a bounde
 
 Use the project's existing status vocabulary. Separate implementation status from experiment validity and capability pass/fail. Report actionable findings with evidence location and impact, then a proportionate next step; do not launch additional runs as part of a read-only review.
 
-For a pre-execution review of a run card or tooling, classify a finding as blocking only when executing as written would (a) produce invalid or misleading results that cannot be detected afterwards, (b) risk data loss, overwriting results, or leaving uncontrolled processes/containers, or (c) be impossible. A real defect with a mitigation (post-hoc check, extra monitoring during the run, or an authorized tooling fix with a regression test) is a note with that mitigation, and execution proceeds. Frozen scientific items remain stop-and-return; card permissions decide whether tooling may be fixed by the executor.
+For a run-card preflight, name the version and amendments reviewed, inputs and effective hashes, checks actually performed and remaining prerequisites. A draft or static GO covers that review only. Record device availability, missing execution authority and pending live checks separately. A review never grants launch permission.
+
+Classify a finding as blocking only when executing as written would (a) produce invalid or misleading results that cannot be detected afterwards, (b) risk data loss, overwriting results, or leaving uncontrolled processes/containers, or (c) be impossible. A mitigation warrants a note only if it is authorized, preserves the evidence and can be verified before any dependent action. Name the check and its failure action. Preserve explicit project stops. A tooling fix requires permission and regression evidence. Frozen items, including pinned helpers, require an applicable revision.
 
 Review correctness, hard protection, ordinary learning outcomes, scientific promotion and authorization separately. Distinguish measured physical penetration from FK-only geometric overlap. Retain severe-event protections while allowing valid, authorized learning below final product criteria. State whether a suspected defect is verified, contradicted or untested; do not publish a risk as a confirmed defect. Scope retained historical numbers and version-specific defects to a clearly labeled case, never a default rule.
 
