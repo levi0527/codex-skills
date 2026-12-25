@@ -15,6 +15,7 @@ RESEARCH = (
     "experiment-storage",
     "research-report",
     "reflect-skills",
+    "ral-1-0",
 )
 BUNDLES = {
     "research": RESEARCH,

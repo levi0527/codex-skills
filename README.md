@@ -1,6 +1,6 @@
 # Codex Skills
 
-在另一台电脑上复用实验规划、评审、存储收尾和报告流程。下表按实际任务列出本仓库维护的 8 个技能。
+在另一台电脑上复用实验规划、评审、存储收尾、报告和论文投稿流程。下表按实际任务列出本仓库维护的 9 个技能。
 
 | 想做什么 | 使用哪个技能 |
 | --- | --- |
@@ -10,6 +10,7 @@
 | 核对磁盘增量、重复文件与保留用途，把 `storage_review` 写回原记录 | [experiment-storage](experiment-storage/SKILL.md) |
 | 把原始证据整理成中文报告、论文精读或项目档案 | [research-report](research-report/SKILL.md) |
 | 根据反例修正已有技能的判断规则 | [reflect-skills](reflect-skills/SKILL.md) |
+| 把机器人项目写成 RA-L 投稿：主线、溯源、出图、匿名视频、数据仓库、互审 | [ral-1-0](ral-1-0/SKILL.md)（RAL 1.0） |
 | 按港科大（广州）技术汇报模板制作可编辑 PPT | [tech-solution-ppt](tech-solution-ppt/SKILL.md) |
 | 把指定站点部署到已授权的 Vercel 项目 | [deploy-with-vercel](deploy-with-vercel/SKILL.md) |
 
@@ -17,16 +18,16 @@
 
 ### 科研包快速安装
 
-在已安装 Git 和 Python 3 的 Linux、macOS 或 WSL 终端中，进入一个尚无 `codex-skills` 子目录的位置，复制执行整段命令。它会安装六个科研技能，并跳过大型 PPT 模板。
+在已安装 Git 和 Python 3 的 Linux、macOS 或 WSL 终端中，进入一个尚无 `codex-skills` 子目录的位置，复制执行整段命令。它会安装七个科研技能，并跳过大型 PPT 模板。
 
 ```sh
 git clone --filter=blob:none --sparse https://github.com/levi0527/codex-skills.git &&
 cd codex-skills &&
-git sparse-checkout set research-cycle review-experiment research-decision-closeout experiment-storage research-report reflect-skills &&
+git sparse-checkout set research-cycle review-experiment research-decision-closeout experiment-storage research-report reflect-skills ral-1-0 &&
 python3 install.py research
 ```
 
-看到 `Installed 6 skills in ...` 即表示安装成功，末尾是实际安装路径。默认路径为 `~/.codex/skills`。重新打开 Codex，在项目中新建会话，然后输入：
+看到 `Installed 7 skills in ...` 即表示安装成功，末尾是实际安装路径。默认路径为 `~/.codex/skills`。重新打开 Codex，在项目中新建会话，然后输入：
 
 ```text
 用 $review-experiment 帮我检查当前项目实验方案的对照组、评测分母和停止条件。
